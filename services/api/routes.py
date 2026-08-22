@@ -21,5 +21,15 @@ def delete_account(request, account_id):
     return {"status": 200, "body": {"deleted": account_id}}
 
 
+def refresh_session(request):
+    """Re-validate the current token and extend the session.
+
+    Relies on the new expiry check in authenticate(); if that check has
+    a bug, sessions could be silently extended past their intended TTL.
+    """
+    user = authenticate(request)
+    return {"status": 200, "body": {"refreshed_for": user["user_id"]}}
+
+
 def health(request):
     return {"status": 200, "body": {"ok": True}}
